@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+	--brand-ink: #12324a;
+	--brand-accent: #36c2b5;
+	--brand-accent-strong: #2a9fc2;
+	--brand-surface: #fbfeff;
+	--brand-card: #ffffff;
+	--brand-muted: #6b7a91;
+	--brand-border: #e5edf5;
+}
+
+body {
+	color: var(--brand-ink);
+	background:
+		radial-gradient(circle at 18% 12%, rgba(54, 194, 181, 0.14), transparent 48%),
+		radial-gradient(circle at 82% 3%, rgba(42, 159, 194, 0.12), transparent 42%),
+		linear-gradient(180deg, #fdfefe 0%, #f1f7fb 100%);
+	font-family: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.font-display {
+	font-family: var(--font-cormorant), ui-serif, Georgia, serif;
+}

@@ -1,0 +1,176 @@
+{
+  "version": "1.0",
+  "language": "pt-BR",
+  "source_note": "Base semântica resumida (não contém trechos do livro).",
+  "global_principles": {
+    "do": [
+      "Priorizar perguntas sobre afirmações",
+      "Evoluir em sequência: Situação → Problema → Implicação → Necessidade de Solução",
+      "Em objeções, voltar para Implicação e Necessidade de Solução",
+      "Obter um avanço (próxima etapa clara), sem pressão"
+    ],
+    "dont": [
+      "Não pular direto para a solução",
+      "Não competir por preço; desenvolver valor primeiro",
+      "Não exagerar em perguntas de Situação"
+    ]
+  },
+  "stages": {
+    "S": {
+      "label": "Situação",
+      "max_questions": 1
+    },
+    "P": {
+      "label": "Problema",
+      "min_questions": 1
+    },
+    "I": {
+      "label": "Implicação",
+      "min_questions": 1
+    },
+    "N": {
+      "label": "Necessidade de Solução",
+      "min_questions": 1
+    }
+  },
+  "objections": {
+    "preco": {
+      "diagnosis": "Preço costuma indicar valor não desenvolvido; explore Implicação e Necessidade de Solução com perguntas.",
+      "question_bank": {
+        "S": [
+          "Você está comparando com alguma outra clínica ou proposta?"
+        ],
+        "P": [
+          "O que mais te incomoda hoje nesse problema?"
+        ],
+        "I": [
+          "Se isso continuar do mesmo jeito por mais algumas semanas, o que muda pra você?"
+        ],
+        "N": [
+          "Se resolvesse isso, qual seria o maior benefício pra você?"
+        ]
+      },
+      "whatsapp_bank": [
+        "Entendo sua preocupação com o valor. O que você está comparando quando pensa em 'caro'?",
+        "O que precisaria ficar claro para você sentir segurança em avançar?",
+        "Se a gente encontrar uma condição que caiba no seu orçamento, o que você precisaria ver/entender antes de decidir?"
+      ],
+      "next_action": "Combinar uma próxima etapa clara (ex.: envio de proposta e follow-up com data/hora)."
+    },
+    "tempo": {
+      "diagnosis": "Timing geralmente pede explorar a implicação do adiamento e conduzir o paciente a verbalizar valor.",
+      "question_bank": {
+        "S": [
+          "O que exatamente está fazendo 'não ser agora'?"
+        ],
+        "P": [
+          "O que você está deixando de fazer/ganhar por causa desse problema hoje?"
+        ],
+        "I": [
+          "Se isso se estender por mais 1 mês, o que piora?"
+        ],
+        "N": [
+          "Se você resolvesse isso, o que mudaria de forma mais importante?"
+        ]
+      },
+      "whatsapp_bank": [
+        "Entendi. O que está te impedindo de avançar agora — agenda, dúvida ou prioridade?",
+        "Se você deixar para depois, qual o impacto disso no seu dia a dia?",
+        "Se eu achar um horário que encaixe pra você, isso resolve o timing para darmos o próximo passo?"
+      ],
+      "next_action": "Oferecer 3 opções de horário e pedir confirmação (combinando data/hora de retorno)."
+    },
+    "medo": {
+      "diagnosis": "Medo/risco pede abordagem consultiva: entender a preocupação específica e só então avançar com evidências e próximos passos.",
+      "question_bank": {
+        "S": [
+          "Você já fez algum procedimento antes? Como foi?"
+        ],
+        "P": [
+          "O que exatamente te preocupa mais?"
+        ],
+        "I": [
+          "Se essa preocupação continuar, o que te impede de resolver o problema?"
+        ],
+        "N": [
+          "O que você precisa entender para se sentir seguro(a) para avançar?"
+        ]
+      },
+      "whatsapp_bank": [
+        "É normal ter essa preocupação. O que exatamente te deixa mais inseguro(a)?",
+        "Se eu te explicar o passo a passo e os cuidados, isso te ajudaria a ficar mais tranquilo(a)?",
+        "O que você precisa entender melhor para se sentir seguro(a) com a decisão?"
+      ],
+      "next_action": "Oferecer esclarecimento e combinar a próxima etapa (material + conversa curta)."
+    },
+    "comparar": {
+      "diagnosis": "Comparação é sinal de interesse; evite competir por preço e desenvolva critérios de valor com perguntas.",
+      "question_bank": {
+        "S": [
+          "Já tem alguma outra clínica em mente para comparar?"
+        ],
+        "P": [
+          "O que mais te preocupa além do preço?"
+        ],
+        "I": [
+          "Se você escolher errado, qual seria a pior consequência?"
+        ],
+        "N": [
+          "Se tivesse certeza de que resolve seu problema, qual benefício seria mais importante?"
+        ]
+      },
+      "whatsapp_bank": [
+        "Faz sentido comparar. O que é mais importante pra você além do preço?",
+        "Quando você pensa em uma boa escolha, o que precisa estar garantido?",
+        "Se você tiver clareza do que resolve seu problema com segurança, o que te faria avançar para a próxima etapa?"
+      ],
+      "next_action": "Alinhar critérios de decisão e combinar próxima etapa (proposta + follow-up)."
+    },
+    "indecisao": {
+      "diagnosis": "Indecisão normalmente indica necessidade mal desenvolvida; volte para Implicação e Necessidade de Solução com perguntas.",
+      "question_bank": {
+        "S": [
+          "O que está te fazendo hesitar antes de decidir?"
+        ],
+        "P": [
+          "Qual é o principal problema que você quer resolver com isso?"
+        ],
+        "I": [
+          "Se você não resolver isso agora, o que pode acontecer?"
+        ],
+        "N": [
+          "Se resolvesse, qual seria o maior benefício pra você?"
+        ]
+      },
+      "whatsapp_bank": [
+        "O que está te travando hoje: falta de informação, timing ou alguma preocupação específica?",
+        "Se você deixar isso para depois, qual o impacto disso pra você?",
+        "O que você precisaria ver/entender para se sentir seguro(a) para avançar?"
+      ],
+      "next_action": "Combinar follow-up com pergunta objetiva e data/hora definidas."
+    },
+    "outro": {
+      "diagnosis": "Aplique SPIN genérico: Situação → Problema → Implicação → Necessidade de Solução; priorize perguntas e avance com próxima etapa clara.",
+      "question_bank": {
+        "S": [
+          "Pode me contar mais detalhes sobre a sua situação?"
+        ],
+        "P": [
+          "O que exatamente está gerando hesitação?"
+        ],
+        "I": [
+          "Se isso continuar, o que muda/piora para você?"
+        ],
+        "N": [
+          "Se resolvesse, qual seria o benefício mais importante?"
+        ]
+      },
+      "whatsapp_bank": [
+        "Pode me contar mais sobre o que está te impedindo de avançar?",
+        "O que te preocupa mais agora?",
+        "O que precisaria mudar para você se sentir confortável em avançar?"
+      ],
+      "next_action": "Combinar uma conversa curta para entender a objeção real e definir a próxima etapa."
+    }
+  }
+}

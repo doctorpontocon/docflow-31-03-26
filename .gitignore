@@ -1,0 +1,78 @@
+# Dados persistidos do PostgreSQL — nunca versionar
+/data/postgres/
+
+# Ambiente/segredos
+.env
+.env.*
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node/Next
+node_modules/
+.next/
+out/
+dist/
+build/
+
+# Logs e artefatos
+*.log
+*.tar.gz
+
+# Bancos e backups locais
+*.db
+*.sqlite
+*.sqlite3
+*.db.bak*
+backend/surgiflow.db
+backend/surgiflow.db.bak*
+
+# Uploads locais (em prod ficam em volume)
+backend/uploads/
+
+# Materiais auxiliares (diffs/patches/propostas)
+proposed_changes/
+
+# Scripts de teste temporários
+backend/test_*.py
+_tmp_*.py
+
+# Backups antigos
+docflow-11-03-26-master/
+
+# Scripts de deploy/diagnóstico com credenciais
+deploy.py
+check_deploy.py
+check_deploy2.py
+run_migration.py
+seed_prod.py
+seed_prod_remote.py
+INSTRUCOES_DEPLOY_SURGIFLOW.md
+
+# Scripts de debug/fix temporários
+check_app.py
+check_enums.py
+check_health.py
+check_prod.py
+debug_login.py
+debug2.py
+diag.py
+diag2.py
+diagnose.py
+dump_block.py
+fix_app.py
+fix_btn_config.py
+fix_domain.py
+fix_proposal_field.py
+fix_proposal2.py
+fix_proposal3.py
+test_login.py
+tmp_remote_migrations.py
+tmp_remote_validate_crm.py

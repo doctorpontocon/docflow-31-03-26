@@ -1,0 +1,95 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: docflow-postgres
+    restart: always
+    environment:
+      POSTGRES_DB: ${DB_NAME:-docflow}
+      POSTGRES_USER: ${DB_USER:-docflow_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C"
+      TZ: America/Sao_Paulo
+    volumes:
+      - /root/sistemas/apps/docflow-data/postgres:/var/lib/postgresql/data
+    networks:
+      - docflow_internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-docflow_user} -d ${DB_NAME:-docflow}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.prod
+    image: docflow-backend:latest
+    container_name: docflow-backend
+    restart: always
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SQLALCHEMY_DATABASE_URI: postgresql://${DB_USER:-docflow_user}:${DB_PASSWORD}@db:5432/${DB_NAME:-docflow}
+      SECRET_KEY: ${SECRET_KEY}
+      ALGORITHM: HS256
+      ACCESS_TOKEN_EXPIRE_MINUTES: 11520
+      TZ: America/Sao_Paulo
+    volumes:
+      - /root/sistemas/apps/docflow-data/uploads:/app/uploads
+    networks:
+      - docflow_internal
+      - proxy_net       # Nginx precisa alcançar o backend para /api/
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  app:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.prod
+      args:
+        NEXT_PUBLIC_API_URL: https://docflow.grupopontocon.com.br/api/v1
+    image: docflow-app:latest
+    container_name: docflow-app
+    restart: always
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      TZ: America/Sao_Paulo
+      HOSTNAME: "0.0.0.0"        # força Next.js a ouvir em todas as interfaces
+      # Browser calls go through the public domain (Nginx proxies /api/ to backend)
+      NEXT_PUBLIC_API_URL: https://docflow.grupopontocon.com.br/api/v1
+      # Server-side calls go directly to backend container
+      INTERNAL_API_URL: http://docflow-backend:8000/api/v1
+      PORT: 3000
+    networks:
+      - docflow_internal
+      - proxy_net
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "const http=require('http'); const req=http.get('http://127.0.0.1:3000', (res)=>process.exit(res.statusCode && res.statusCode < 500 ? 0 : 1)); req.on('error', ()=>process.exit(1)); req.setTimeout(5000, ()=>{req.destroy(); process.exit(1);});"
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  docflow_internal:
+    driver: bridge
+  proxy_net:
+    name: proxy_net
+    external: true
